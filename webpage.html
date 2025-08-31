@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solo Leveling - The Ultimate Fan Site</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, rgba(0,0,0,0.8) 0%, rgba(26,26,46,0.8) 100%), 
+                        url("Solo\ leveling.jpg") center/cover no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .character-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .nav-link {
+            position: relative;
+            padding: 10px 0;
+            margin: 0 15px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .mobile-nav {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .mobile-nav.open {
+            transform: translateX(0);
+        }
+        
+        .stats-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            height: 8px;
+        }
+        
+        .stats-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 70vh;
+            }
+            
+            .character-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-black/90 backdrop-blur-md z-50 border-b border-gray-800">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold bg-gradient-to-r from-red-500 to-blue-500 bg-clip-text text-transparent">
+                    SOLO LEVELING
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#characters" class="nav-link">Characters</a>
+                    <a href="#gallery" class="nav-link">Gallery</a>
+                    <a href="#story" class="nav-link">Story</a>
+                    <a href="#about" class="nav-link">About</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div id="mobile-nav" class="mobile-nav fixed top-0 left-0 w-full h-full bg-black/95 z-40 md:hidden">
+        <div class="container mx-auto px-6 py-20">
+            <div class="flex flex-col space-y-6">
+                <a href="#home" class="nav-link text-xl py-3">Home</a>
+                <a href="#characters" class="nav-link text-xl py-3">Characters</a>
+                <a href="#gallery" class="nav-link text-xl py-3">Gallery</a>
+                <a href="#story" class="nav-link text-xl py-3">Story</a>
+                <a href="#about" class="nav-link text-xl py-3">About</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section pt-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-red-500 via-purple-500 to-blue-500 bg-clip-text text-transparent">
+                    SOLO LEVELING
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-gray-300">
+                    The journey from weakest hunter to the world's strongest
+                </p>
+                 </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://mangadex.org/title/32d76d19-8a05-4db0-9fc2-e0b0648fe9d0/solo-leveling" target="_blank" rel="noopener noreferrer" class="bg-gradient-to-r from-red-600 to-red-800 hover:from-red-700 hover:to-red-900 text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105 text-center">
+                    Read Manga
+                </a>
+                <a href="https://hianime.do/solo-leveling-18718" target="_blank" rel="noopener noreferrer" class="border-2 border-white/30 hover:border-white/50 text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 text-center">
+                    Watch Anime
+                </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section id="characters" class="py-20 bg-black/50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16">Main Characters</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Sung Jin-Woo -->
+                <div class="character-card p-6">
+                    <div class="text-center mb-6">
+                        <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-gray-600">
+                            <img src="Sung_Jin-Woo.jpg" alt="Sung Jin-Woo" class="w-full h-full object-cover" />
+                        </div>
+                        <h3 class="text-2xl font-bold text-red-400">Sung Jin-Woo</h3>
+                        <p class="text-gray-400">The Shadow Monarch</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-gray-400">Level:</span>
+                            <span class="text-white font-semibold">100+</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400">Class:</span>
+                            <span class="text-white font-semibold">Shadow Monarch</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400">Strength:</span>
+                            <div class="stats-bar mt-1">
+                                <div class="stats-fill" style="width: 95%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cha Hae-In -->
+                <div class="character-card p-6">
+                    <div class="text-center mb-6">
+                        <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-gray-600">
+                            <img src="Cha_Hae-In.jpg" alt="Cha Hae-In" class="w-full h-full object-cover" />
+                        </div>
+                        <h3 class="text-2xl font-bold text-blue-400">Cha Hae-In</h3>
+                        <p class="text-gray-400">S-Rank Hunter</p>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-gray-400">Level:</span>
+                            <span class="text-white font-semibold">85</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400">Class:</span>
+                            <span class="text-white font-semibold">S-Rank</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400">Agility:</span>
+                            <div class="stats-bar mt-1">
+                                <div class="stats-fill" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Sung Suho-->
+                <div class="character-card p-6">
+                    <div class="text-center mb-6">
+                        <div class="w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-gray-600">
+                            <img src="Sung_Suho.jpg" alt="Sung Jin-Woo" class="w-full h-full object-cover" />
+                        </div>
+                        <h3 class="text-2xl font-bold text-red-400">Sung Suho</h3>
+                        <p class="text-gray-400"></p>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-gray-400">Level:</span>
+                            <span class="text-white font-semibold">42</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400">Class:</span>
+                            <span class="text-white font-semibold">Irregular:White Shadow</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400">Strength:</span>
+                            <div class="stats-bar mt-1">
+                                <div class="stats-fill" style="width: 95%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    </section>
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16">Gallery</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Gallery Items -->
+                <div class="gallery-item aspect-square rounded-lg overflow-hidden">
+                    <img src="images1.jpg" alt="images1" class="w-full h-full object-cover" />
+                    <div class="gallery-overlay">
+                        <h3 class="text-white font-semibold">Sung Jinwoo Aura</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item aspect-square rounded-lg overflow-hidden">
+                    <img src="images2.jpg" alt="images2" class="w-full h-full object-cover" />
+                    <div class="gallery-overlay">
+                        <h3 class="text-white font-semibold">Awakening</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item aspect-square rounded-lg overflow-hidden">
+                    <img src="images3.jpg" alt="images3" class="w-full h-full object-cover" />
+                    <div class="gallery-overlay">
+                        <h3 class="text-white font-semibold">Sung Jin-Woo</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item aspect-square rounded-lg overflow-hidden">
+                    <img src="images4.jpg" alt="images4" class="w-full h-full object-cover" />
+                    <div class="gallery-overlay">
+                        <h3 class="text-white font-semibold">Red gate</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item aspect-square rounded-lg overflow-hidden">
+                    <img src="images5.jpg" alt="images5" class="w-full h-full object-cover" />
+                    <div class="gallery-overlay">
+                        <h3 class="text-white font-semibold">Beru</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item aspect-square rounded-lg overflow-hidden">
+                    <img src="images6.jpg" alt="images6" class="w-full h-full object-cover" />
+                    <div class="gallery-overlay">
+                        <h3 class="text-white font-semibold">Cha Hae-In</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item aspect-square rounded-lg overflow-hidden">
+                    <img src="images7.jpg" alt="images7" class="w-full h-full object-cover" />
+                    <div class="gallery-overlay">
+                        <h3 class="text-white font-semibold">Chae and Sung First Meet</h3>
+                    </div>
+                </div>
+                
+                <div class="gallery-item aspect-square rounded-lg overflow-hidden">
+                    <img src="images8.jpg" alt="images8" class="w-full h-full object-cover" />
+                    <div class="gallery-overlay">
+                        <h3 class="text-white font-semibold">Sung Jinwoo Vs Beru</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section id="story" class="py-20 bg-black/50">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold text-center mb-16">The Story</h2>
+            
+            <div class="max-w-4xl mx-auto space-y-12">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-red-400 mb-4">The Weakest Hunter</h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            Sung Jin-Woo was known as the world's weakest E-Rank hunter. Constantly risking his life in the lowest-level dungeons, 
+                            he struggled to make ends meet while supporting his mother's medical bills and his sister's education.
+                        </p>
+                    </div>
+                    <div class="rounded-lg overflow-hidden">
+                        <img src="epi1.jpg" alt="Sung Jin-Woo struggling in low-level dungeon with basic equipment" class="w-full h-64 object-cover" />
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div class="order-2 md:order-1">
+                        <img src="Epi2.jpg" alt="Mysterious system interface appearing with quest notifications" class="w-full h-64 object-cover" />
+                    </div>
+                    <div class="order-1 md:order-2">
+                        <h3 class="text-2xl font-bold text-blue-400 mb-4">The System Awakens</h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            After a near-death experience in a double dungeon, Jin-Woo wakes up to find a mysterious "System" that allows him 
+                            to see quests, level up, and gain incredible powers beyond any hunter's imagination.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-bold text-purple-400 mb-4">Rise of the Shadow Monarch</h3>
+                        <p class="text-gray-300 leading-relaxed">
+                            Through countless battles and relentless training, Jin-Woo evolves from the weakest hunter to the legendary Shadow Monarch, 
+                            commanding an army of shadow soldiers and facing threats that challenge the very fabric of reality.
+                        </p>
+                    </div>
+                    <div class="rounded-lg overflow-hidden">
+                        <img src="Shadow.jpg" alt="Shadow monarch transformation with dark aura and army of shadows" class="w-full h-64 object-cover" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-bold mb-8">About Solo Leveling</h2>
+                <p class="text-xl text-gray-300 leading-relaxed mb-8">
+                    Solo Leveling (나 혼자만 레벨업) is a South Korean web novel written by Chugong. It was serialized in Kakao's digital comic 
+                    and fiction platform KakaoPage since July 25, 2016, and later published by D&C Media under their Papyrus label since November 4, 2016.
+                </p>
+                <p class="text-xl text-gray-300 leading-relaxed">
+                    The story has been adapted into a webtoon by Jang Sung-rak (Dubooru) and a successful anime series, captivating millions of 
+                    fans worldwide with its unique take on the hunter and dungeon genre.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black/80 py-12 border-t border-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="text-2xl font-bold bg-gradient-to-r from-red-500 to-blue-500 bg-clip-text text-transparent mb-6">
+                    SOLO LEVELING
+                </div>
+                <p class="text-gray-400 mb-8">
+                    The ultimate fan site for all things Solo Leveling
+                </p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <span class="sr-only">Twitter</span>
+                        <!-- Twitter icon would go here -->
+                        🐦
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <span class="sr-only">Instagram</span>
+                        📷
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <span class="sr-only">Discord</span>
+                        💬
+                    </a>
+                </div>
+                <p class="text-gray-500 text-sm">
+                    © 2024 Solo Leveling Fan Site. All rights reserved to the respective owners.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('open');
+        });
+        
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('#mobile-nav .nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('open');
+            });
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Animate stats bars when they come into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statsFill = entry.target.querySelector('.stats-fill');
+                    const width = statsFill.style.width;
+                    statsFill.style.width = '0';
+                    setTimeout(() => {
+                        statsFill.style.width = width;
+                    }, 100);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        document.querySelectorAll('.character-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
